@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+overflow:hidden;
+cursor:pointer;
+}
+
+.container{z-index:2;padding:20px;}
+
+img{
+width:240px;
+height:240px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid white;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+animation:beat 2s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+h1{font-size:38px;margin:15px 0;}
+p{font-size:20px;min-height:60px;}
+
+button{
+padding:12px 22px;
+font-size:18px;
+border:none;
+border-radius:15px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin:10px;
+}
+
+.musicBtn{
+position:fixed;
+top:15px;
+right:15px;
+z-index:10;
+}
+
+.heartTrail{
+position:absolute;
+pointer-events:none;
+animation:fade 1s forwards;
+}
+@keyframes fade{
+to{opacity:0;transform:translateY(-20px);}
+}
+
+.sparkle{
+position:absolute;
+font-size:18px;
+animation:spark 3s linear infinite;
+}
+@keyframes spark{
+0%{transform:translateY(0);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.fire{
+position:absolute;
+font-size:30px;
+animation:boom 1s forwards;
+}
+@keyframes boom{
+to{transform:scale(2);opacity:0;}
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+color:#ff4d6d;
+padding:25px;
+border-radius:20px;
+font-size:22px;
+transition:0.3s;
+z-index:5;
+}
+.popup.show{
+transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" loop>
+<source src="a thousand years.mp3" type="audio/mpeg">
+</audio>
+
+<button class="musicBtn" onclick="toggleMusic()">🔊 เพลง</button>
+
+<div class="container">
+
+<img src="received_1033724645407706.jpg">
+
+<h1>Happy Valentine 💖</h1>
+
+<p id="typing"></p>
+
+<button onclick="showLove()">💌 เปิดดูก่อนเบบี๋</button>
+<button onclick="loveEffect()">💘 รักไหม</button>
+
+</div>
+
+<div class="popup" id="popup">
+Every day with you feels like Valentine Day 💗💙
+</div>
+
+<script>
+
+// ระบบเริ่มเพลงเมื่อคลิกครั้งแรก
+let musicStarted=false;
+let music=document.getElementById("bgmusic");
+
+document.addEventListener("click",()=>{
+if(!musicStarted){
+music.volume=0;
+music.play();
+musicStarted=true;
+
+// fade in เสียง
+let vol=0;
+let fade=setInterval(()=>{
+if(vol<1){
+vol+=0.05;
+music.volume=vol;
+}else{
+clearInterval(fade);
+}
+},200);
+}
+});
+
+// ปุ่มเปิดปิดเพลง
+function toggleMusic(){
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+// พิมพ์ทีละตัว
+let text=`ตลอดเวลา 9 เดือนที่ผ่านมา อาจจะไม่ได้ยาวนานมาก
+แต่สำหรับเค้ามันเต็มไปด้วยความทรงจำดีๆ ที่มีบี๋อยู่ในทุกช่วงเวลา
+ขอบคุณที่เข้ามาเป็นรอยยิ้ม เป็นความสบายใจ และเป็นคนที่อยู่ข้างๆ กัน
+
+คู่เราอาจมีงอแง มีทะเลาะ มีงอนกันบ้าง
+แต่ทุกครั้งมันก็ทำให้เค้ารู้ว่าเราสำคัญกันมากแค่ไหน
+
+บี๋ทำให้วันธรรมดาของผมมีความหมายมากขึ้น
+แค่ได้คุย ได้เห็นรอยยิ้ม ได้รู้ว่ามีบี๋อยู่ตรงนี้
+มันก็ทำให้เค้ารู้สึกโชคดีแล้ว
+
+ขอบคุณที่อดทนกับนิสัยเค้า
+ขอบคุณที่เข้าใจในวันที่เค้าไม่เก่งพอ
+และขอบคุณที่ยังเลือกเดินข้างกันมาตลอด
+
+เค้าอาจไม่ได้เป็นคนที่สมบูรณ์แบบ
+ไม่ได้หวานทุกวัน หรือพูดคำสวยๆ ได้ตลอดเวลา
+แต่ความรู้สึกที่มีให้คุณมันจริงเสมอ
+
+ต่อจากนี้ไม่รู้ว่าอนาคตจะเป็นยังไง
+แต่เค้าอยากให้บี๋รู้ว่า
+เค้ายังอยากมีบี๋อยู่ในทุกวันต่อไป
+
+ขอบคุณที่เป็นแฟนที่น่ารักของเค้า
+และขอบคุณที่รักกันมาตลอด 9 เดือนนะ
+รักคุณมากจริงๆ Happy Valentine ❤️ 💕💙`;
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,60);
+}
+}
+type();
+
+// เมาส์มีหัวใจตาม
+document.addEventListener("mousemove",e=>{
+let h=document.createElement("div");
+h.className="heartTrail";
+h.innerHTML="💖";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+});
+
+// พื้นหลังวิ้ง
+function sparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),4000);
+}
+setInterval(sparkle,200);
+
+// popup
+function showLove(){
+document.getElementById("popup").classList.toggle("show");
+}
+
+// เอฟเฟกต์รัก + พลุ
+function loveEffect(){
+for(let i=0;i<60;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.innerHTML="💖";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+alert("ก็รักเบบี๋แล้วอะดิ ❤️");
+}
+
+</script>
+
+</body>
+</html>
